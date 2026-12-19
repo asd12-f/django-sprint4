@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\django-sprint4",
+    "\\django-sprint4\\blogicum",
+    "\\django-sprint4\\blogicum\\blog",
+    "\\django-sprint4\\blogicum\\blogicum",
+    "\\django-sprint4\\blogicum\\core",
+    "\\django-sprint4\\tests",
+    "\\django-sprint4\\tests\\form",
+    "\\django-sprint4\\tests\\form\\post",
+    "\\django-sprint4\\tests\\form\\user"
+  ],
+  "SelectedNode": "\\django-sprint4\\blogicum\\core\\models.py",
+  "PreviewInSolutionExplorer": false
+}
