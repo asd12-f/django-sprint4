@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}
+  Лента записей
+{% endblock %}
+{% block content %}
+  {% for post in page_obj %}  {# перебор постов текущей страницы пагинатора #}
+    <article class="mb-5">
+      {% include "includes/post_card.html" %}
+    </article>
+  {% endfor %}
+  {% include "includes/paginator.html" %}  {# кнопки переключения страниц #}
+{% endblock %}
