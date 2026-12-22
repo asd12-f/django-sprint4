@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.db.models import Count
 
 from core.constants import POSTS_BY_PAGE
 from .models import Category, Comment, Location, Post, User
@@ -24,9 +25,16 @@ class UserAdmin(BaseUserAdmin):
         'last_name', 'is_staff', 'posts_count',
     )
 
-    @admin.display(description='Кол-во постов у пользователя')
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request)
+        return queryset.annotate(_posts_count=Count('posts'))
+
+    @admin.display(
+        description='Постов у пользователя',
+        ordering='_posts_count',
+    )
     def posts_count(self, obj):
-        return obj.posts.count()
+        return obj._posts_count
 
 
 @admin.register(Post)
